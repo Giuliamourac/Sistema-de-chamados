@@ -6,6 +6,7 @@ import com.sabesp.chamados.repository.MovimentacaoRepository;
 import com.sabesp.chamados.repository.TipoOcorrenciaRepository;
 import com.sabesp.chamados.repository.UsuarioRepository;
 import com.sabesp.chamados.security.SenhaService;
+import com.sabesp.chamados.repository.SaqRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -27,17 +28,20 @@ public class DadosDeTesteDev implements CommandLineRunner {
     private final ChamadoRepository chamadoRepository;
     private final MovimentacaoRepository movimentacaoRepository;
     private final SenhaService senhaService;
+    private final SaqRepository saqRepository;
 
     public DadosDeTesteDev(TipoOcorrenciaRepository tipoRepository,
                            UsuarioRepository usuarioRepository,
                            ChamadoRepository chamadoRepository,
                            MovimentacaoRepository movimentacaoRepository,
-                           SenhaService senhaService) {
+                           SenhaService senhaService,
+                           SaqRepository saqRepository) {
         this.tipoRepository = tipoRepository;
         this.usuarioRepository = usuarioRepository;
         this.chamadoRepository = chamadoRepository;
         this.movimentacaoRepository = movimentacaoRepository;
         this.senhaService = senhaService;
+        this.saqRepository = saqRepository;
     }
 
     @Override
@@ -48,6 +52,8 @@ public class DadosDeTesteDev implements CommandLineRunner {
                 tipoRepository.save(new TipoOcorrencia(nome));
             }
         }
+
+        criarSaqsDeExemplo();
 
         if (chamadoRepository.count() > 0) {
             return;
@@ -124,5 +130,42 @@ public class DadosDeTesteDev implements CommandLineRunner {
         inicio.setDataMovimentacao(chamado.getDataAbertura());
         chamado.getMovimentacoes().add(inicio);
         return chamadoRepository.save(chamado);
+    }
+
+    private void criarSaqsDeExemplo() {
+        if (saqRepository.count() > 0) {
+            return;
+        }
+
+        criarSaq(TipoSaq.PROBLEMAS_PLATAFORMA, "robertaAlcantara@gmail.com",
+                "Estou tendo dificuldades para acessar meu perfil, já tinha uma conta mas não consigo "
+                        + "fazer login na mesma e quando tento cadastrar outra acontece erro.\n\n"
+                        + "Já tentei criar com outro e-mail mas ao tentar cadastrar aparece que não é "
+                        + "possível concluir aquela solicitação.",
+                LocalDateTime.now().minusDays(45));
+
+        criarSaq(TipoSaq.RECLAMACAO, "terezaasilva78@gmail.com",
+                "Abri uma solicitação de vazamento há duas semanas e até agora ninguém entrou em contato. "
+                        + "Gostaria de saber o que está acontecendo.",
+                LocalDateTime.now().minusDays(12));
+
+        criarSaq(TipoSaq.SUGESTAO, "carlos.menezes@gmail.com",
+                "Seria muito útil poder acompanhar a localização da equipe no mapa quando o chamado "
+                        + "estiver em andamento.",
+                LocalDateTime.now().minusDays(3));
+
+        criarSaq(TipoSaq.DUVIDA_SOLICITACAO, "juliana.prado@gmail.com",
+                "Qual o prazo médio para atendimento de um bueiro com vazamento? "
+                        + "Quero saber se preciso abrir outro chamado.",
+                LocalDateTime.now().minusHours(5));
+    }
+
+    private void criarSaq(TipoSaq tipo, String email, String detalhe, LocalDateTime abertura) {
+        Saq saq = new Saq();
+        saq.setTipo(tipo);
+        saq.setEmail(email);
+        saq.setDetalhe(detalhe);
+        saq.setDataAbertura(abertura);
+        saqRepository.save(saq);
     }
 }

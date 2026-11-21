@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SoliCenter | Solicite por aqui')}"></head>
+<body class="tema-portal">
+
+<header th:replace="~{fragments/layout :: cabecalho-portal}"></header>
+
+<main class="container container--portal">
+    <p class="pagina__kicker pagina__kicker--portal">SAQ - Envie suas dúvidas</p>
+    <h1 class="pagina__titulo pagina__titulo--portal">Envie sua dúvida para nós</h1>
+    <p class="pagina__subtitulo">Tire dúvidas de maneira fácil e prática</p>
+
+    <p class="alerta alerta--ok" th:if="${sucesso}" th:text="${sucesso}"></p>
+    <p class="alerta" th:if="${erro}" th:text="${erro}"></p>
+    <form class="saq__card" th:action="@{/saq}" method="post">
+        <input type="hidden" name="_csrf" th:value="${csrfToken}">
+
+        <div class="saq__campo">
+            <label class="saq__label" for="motivo">Qual o motivo do contato</label>
+            <select class="saq__select" id="motivo" name="motivo" required>
+                <option th:each="t : ${tipos}" th:value="${t.name()}" th:text="${t.rotulo}"
+                        th:selected="${t.name() == motivoDigitado}">Tipo</option>
+            </select>
+        </div>
+
+        <div class="saq__campo">
+            <label class="saq__label" for="email">E-mail para contato</label>
+            <input class="saq__input" type="email" id="email" name="email" required>
+        </div>
+
+        <div class="saq__campo">
+            <label class="saq__label" for="detalhe">Detalhe o motivo do contato</label>
+            <textarea class="saq__textarea" id="detalhe" name="detalhe" rows="10"
+                      placeholder="Digite o motivo do seu contato e como podemos ajudar"
+                      required></textarea>
+        </div>
+
+        <button class="saq__botao" type="submit">Enviar Dúvida</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+
+</body>
+</html>

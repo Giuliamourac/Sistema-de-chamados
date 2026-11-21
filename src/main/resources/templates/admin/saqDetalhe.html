@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SoliCenter | Descrição de SAQ')}"></head>
+<body class="tema-portal">
+
+<header th:replace="~{fragments/layout :: cabecalho-portal}"></header>
+
+<main class="container container--portal">
+    <p class="migalhas">
+        <a th:href="@{/admin/saqAdmin}">SAQ's abertos</a> &gt; <span>Descrição de SAQ</span>
+    </p>
+    <h1 class="pagina__titulo pagina__titulo--portal">Descrição de SAQ</h1>
+    <p class="pagina__subtitulo">Confira em detalhes o SAQ aberto e dê um retorno ao mesmo</p>
+
+    <p class="alerta alerta--detalhe" th:if="${erro}" th:text="${erro}"></p>
+
+    <div class="detalhe-grid saq-detalhe">
+
+        <!-- Dados do SAQ -->
+        <section class="detalhe-card">
+            <div class="detalhe-card__topo">
+                <h2 class="detalhe-card__titulo" th:text="${saq.tipoDescricao}">Problemas com a Plataforma</h2>
+                <span class="pilula-tempo" th:text="${saq.tempoAbertoRotulo}">Aberto há 45 dias</span>
+            </div>
+
+            <dl class="ficha">
+                <dt>Tipo de SAQ</dt>
+                <dd th:text="${saq.tipoDescricao}">Problemas com a Plataforma</dd>
+
+                <dt>E-mail do SAQ</dt>
+                <dd th:text="${saq.email}">email@exemplo.com</dd>
+
+                <dt>Aberto em</dt>
+                <dd th:text="${#temporals.format(saq.dataAbertura, 'dd/MM/yyyy ''às'' HH:mm')}">01/01/2026 às 10:00</dd>
+
+                <dt>Descrição do SAQ</dt>
+                <dd class="ficha__texto" th:text="${saq.detalhe}">Texto</dd>
+            </dl>
+        </section>
+
+        <!-- Resposta -->
+        <section class="detalhe-card">
+            <h2 class="detalhe-card__titulo">Responder SAQ</h2>
+
+            <!-- Ainda em aberto: formulário -->
+            <form class="admin-form" th:if="${saq.status.name() == 'ABERTO'}"
+                  th:action="@{/admin/saqAdmin/{id}/responder(id=${saq.id})}" method="post">
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <label class="sr-only" for="resposta">Resposta</label>
+                <textarea class="admin-form__texto admin-form__texto--resposta" id="resposta" name="resposta"
+                          maxlength="2000" required
+                          placeholder="Digite aqui a resposta para esse SAQ"
+                          th:text="${respostaDigitada}"></textarea>
+                <button type="submit" class="admin-form__botao admin-form__botao--cheio">Enviar resposta de SAQ</button>
+            </form>
+
+            <!-- Já respondido: somente leitura -->
+            <dl class="ficha" th:unless="${saq.status.name() == 'ABERTO'}">
+                <dt>Respondido em</dt>
+                <dd th:text="${#temporals.format(saq.dataResposta, 'dd/MM/yyyy ''às'' HH:mm')}">01/01/2026 às 10:00</dd>
+                <dt>Resposta enviada</dt>
+                <dd class="ficha__texto" th:text="${saq.resposta}">Texto</dd>
+            </dl>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+
+</body>
+</html>

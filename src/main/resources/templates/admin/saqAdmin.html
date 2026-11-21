@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SoliCenter | SAQ em Aberto')}"></head>
+<body class="tema-portal">
+
+<header th:replace="~{fragments/layout :: cabecalho-portal}"></header>
+
+<main class="container container--portal">
+    <p class="pagina__kicker pagina__kicker--portal">SAQ's abertos</p>
+    <h1 class="pagina__titulo pagina__titulo--portal">SAQ em aberto</h1>
+    <p class="pagina__subtitulo">Veja todos os SAQ's abertos e seus motivos</p>
+    <p class="alerta alerta--ok alerta--detalhe" th:if="${sucesso}" th:text="${sucesso}" role="status"></p>
+    <p class="alerta alerta--detalhe" th:if="${erro}" th:text="${erro}" role="alert"></p>
+
+    <div class="saq-lista">
+
+        <!-- Cartões -->
+        <section class="saq-lista__cartoes" aria-label="SAQ's abertos">
+            <article class="saq-lista__cartao" th:each="saq : ${saqs}">
+                <h2 class="saq-lista__titulo" th:text="${saq.tipoDescricao}">Problemas com a Plataforma</h2>
+                <p class="saq-lista__email">E-mail: <span th:text="${saq.email}">email@exemplo.com</span></p>
+                <p class="saq-lista__motivo">
+                    Motivo: <span th:text="${saq.detalhe}">Texto do motivo do contato</span>
+                </p>
+                <a class="saq-lista__botao" th:href="@{/admin/saqAdmin/{id}(id=${saq.id})}">Verificar SAQ</a>
+            </article>
+
+            <p class="vazio admin-cartoes__vazio" th:if="${#lists.isEmpty(saqs)}">
+                Nenhum SAQ em aberto no momento.
+            </p>
+        </section>
+
+        <!-- Filtro -->
+        <aside class="filtro saq-lista__filtro">
+            <h2 class="filtro__titulo">Filtro</h2>
+
+            <form th:action="@{/admin/saqAdmin}" method="get">
+                <fieldset class="filtro__bloco">
+                    <legend class="filtro__grupo">Tipo</legend>
+
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="PROBLEMAS_PLATAFORMA"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('PROBLEMAS_PLATAFORMA')}">
+                        Problemas Plataforma
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="RECLAMACAO"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('RECLAMACAO')}">
+                        Reclamação
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="SUGESTAO"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('SUGESTAO')}">
+                        Sugestão
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="DUVIDA_SOLICITACAO"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('DUVIDA_SOLICITACAO')}">
+                        Dúvida sobre solicitação
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="DIFICULDADE_SOLICITACAO"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('DIFICULDADE_SOLICITACAO')}">
+                        Dificuldade com solicitação
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="PROBLEMAS_RECORRER"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('PROBLEMAS_RECORRER')}">
+                        Problemas ao recorrer
+                    </label>
+                    <label class="filtro__opcao">
+                        <input type="checkbox" name="tipos" value="OUTROS"
+                               th:checked="${tiposSelecionados != null and tiposSelecionados.contains('OUTROS')}">
+                        Outros
+                    </label>
+                </fieldset>
+
+                <button type="submit" class="filtro__botao">Filtrar</button>
+                <a class="filtro__limpar" th:href="@{/admin/saqAdmin}">Limpar filtros</a>
+            </form>
+        </aside>
+
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+
+</body>
+</html>

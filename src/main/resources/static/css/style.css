@@ -117,6 +117,26 @@ button { font-family: inherit; }
     font-size: 16px;
     font-weight: 500;
 }
+/* ajeita o sair e o buscar do admin*/
+
+.cab--portal .cab__sessao,
+.cab--portal .btn-login {
+    margin-left: auto;
+}
+
+.cab--portal .cab__busca + .cab__sessao,
+.cab--portal .cab__busca + .btn-login {
+    margin-left: 61px;
+}
+
+.cab--portal .cab__sessao .btn-login {
+    margin-left: auto;
+}
+
+.cab--portal .cab__busca + .cab__sessao .btn-login {
+    margin-left: 61px;
+}
+
 
 /* ---------- Rodapé ---------- */
 .rodape {
@@ -1266,3 +1286,149 @@ button { font-family: inherit; }
 
 .admin-cartoes__resultado { grid-column: 1 / -1; font-size: 13px; color: var(--cor-suave); }
 .admin-cartoes__resultado a { margin-left: 8px; color: var(--cor-teal); text-decoration: underline; }
+
+/* SAQ */
+.saq__card {
+    max-width: 640px;
+    margin-top: 32px;
+    padding: 32px 24px;
+    border-radius: 12px;
+    background: var(--cor-branco);
+}
+
+.saq__campo { margin-bottom: 24px; }
+
+.saq__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-navy);
+}
+
+.saq__select,
+.saq__input,
+.saq__textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--cor-azul);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--cor-rotulo);
+    font: 400 13px 'Roboto', sans-serif;
+}
+
+.saq__select   { width: 100%; max-width: 280px; }
+.saq__input    { width: 100%; max-width: 360px; }
+.saq__textarea { width: 100%; resize: vertical; }
+
+.saq__select:focus,
+.saq__input:focus,
+.saq__textarea:focus {
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(24, 124, 131, .35);
+}
+
+.saq__botao {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 32px auto 0;
+    padding: 10px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--cor-teal);
+    color: #fff;
+    font: 500 14px 'Roboto', sans-serif;
+    cursor: pointer;
+}
+
+.saq__botao:hover { background: #136870; }
+
+/* SAQ admin*/
+
+.saq-lista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 32px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.saq-lista__cartoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.saq-lista__cartao {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 12px 14px;
+    border-radius: 12px;
+    background: var(--cor-branco);
+}
+
+.saq-lista__titulo {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 500;
+    color: var(--cor-navy);
+}
+
+.saq-lista__email {
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--cor-suave);
+}
+
+.saq-lista__motivo {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-top: 8px;
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--cor-suave);
+    overflow-wrap: anywhere;
+}
+
+.saq-lista__botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    margin-top: auto;
+    border-radius: 6px;
+    background: var(--cor-teal);
+    color: #fff;
+    font-size: 12px;
+}
+
+/* Espaço fixo acima do botão, para os cartões ficarem alinhados */
+.saq-lista__motivo + .saq-lista__botao { margin-top: 20px; }
+.saq-lista__cartao { justify-content: space-between; }
+.saq-lista__cartao > .saq-lista__botao { margin-top: auto; }
+
+.saq-lista__botao:hover { background: #136870; }
+
+/* O filtro fica à direita; reaproveita .filtro, mas com o botão mais enxuto */
+.saq-lista__filtro { min-width: 0; }
+
+@media (max-width: 900px) {
+    .saq-lista { grid-template-columns: minmax(0, 1fr); }
+    .saq-lista__filtro { order: -1; }
+}
+
+@media (max-width: 640px) {
+    .saq-lista__cartoes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- saq detalhe do admin ---------- */
+@media (min-width: 901px) {
+    .saq-detalhe { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.admin-form__texto--resposta { min-height: 260px; }
+.admin-form__botao--cheio { max-width: none; margin-top: 28px; }

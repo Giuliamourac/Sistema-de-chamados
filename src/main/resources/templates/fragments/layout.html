@@ -17,17 +17,27 @@
 
 <!-- ============ CABEÇALHO ÚNICO (todas as telas) ============ -->
 <header class="cab cab--portal" th:fragment="cabecalho-portal">
-    <a class="cab__logo" th:href="@{/}" aria-label="SoliCenter - página inicial">
+    <a class="cab__logo" th:href="${usuarioAdmin} ? @{/admin/chamados} : @{/}" aria-label="SoliCenter">
         <img th:src="@{/img/solicenter-logo.png}" alt="SoliCenter">
     </a>
-    <nav class="cab__nav" aria-label="Principal">
-        <a th:href="@{/}">A Sabesp</a>
+
+    <!-- Menu do CLIENTE (e visitante) -->
+    <nav class="cab__nav" aria-label="Principal" th:unless="${usuarioAdmin}">
+        <a th:href="@{/}">A SoliCenter</a>
         <a th:href="@{/chamados}">Acompanhe sua solicitação</a>
         <a th:href="@{/chamados/novo}">Solicite</a>
-        <a href="#">SAQ</a>
-        <a class="cab__nav-admin" th:if="${usuarioAdmin}" th:href="@{/admin/chamados}">Painel admin</a>
+        <a th:href="@{/saq}">SAQ</a>
     </nav>
-    <form class="cab__busca" th:action="@{/chamados/historico}" method="get" role="search">
+
+    <!-- Menu do ADMIN -->
+    <nav class="cab__nav" aria-label="Administração" th:if="${usuarioAdmin}">
+        <a class="cab__nav-admin" th:href="@{/admin/chamados}">Painel admin</a>
+        <a th:href="@{/admin/saqAdmin}">SAQ</a>
+    </nav>
+
+    <!-- Busca só para cliente -->
+    <form class="cab__busca" th:unless="${usuarioAdmin}"
+          th:action="@{/chamados/historico}" method="get" role="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
              stroke-linecap="round" aria-hidden="true">
             <circle cx="10" cy="10" r="7"/>
@@ -35,6 +45,7 @@
         </svg>
         <input type="search" name="q" placeholder="Pesquise o que você deseja" aria-label="Pesquisar">
     </form>
+
     <form class="cab__sessao" th:if="${usuarioLogado != null}" th:action="@{/logout}" method="post">
         <button type="submit" class="btn-login">Sair</button>
     </form>

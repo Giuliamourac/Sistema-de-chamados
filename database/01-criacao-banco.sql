@@ -138,6 +138,35 @@ CREATE TABLE Movimentacao_ocorrencia (
 );
 GO
 
+CREATE TABLE Saq (
+    id_saq        INT IDENTITY(1,1) NOT NULL,
+    cd_tipo_saq   VARCHAR(30)       NOT NULL,
+    nm_email      VARCHAR(150)      NOT NULL,
+    ds_saq        VARCHAR(2000)     NOT NULL,
+    dt_abertura   DATETIME2         NOT NULL CONSTRAINT DF_Saq_Abertura DEFAULT SYSDATETIME(),
+    cd_status     VARCHAR(20)       NOT NULL CONSTRAINT DF_Saq_Status DEFAULT 'ABERTO',
+    ds_resposta   VARCHAR(2000)     NULL,
+    dt_resposta   DATETIME2         NULL,
+
+    CONSTRAINT pk_saq PRIMARY KEY (id_saq),
+    CONSTRAINT CK_Saq_Tipo CHECK (cd_tipo_saq IN (
+        'PROBLEMAS_PLATAFORMA', 'RECLAMACAO', 'SUGESTAO', 'DUVIDA_SOLICITACAO',
+        'DIFICULDADE_SOLICITACAO', 'PROBLEMAS_RECORRER', 'OUTROS')),
+    CONSTRAINT CK_Saq_Status CHECK (cd_status IN ('ABERTO', 'RESPONDIDO')),
+    CONSTRAINT CK_Saq_Email CHECK (nm_email LIKE '%_@_%._%'),
+    CONSTRAINT CK_Saq_Resposta CHECK (
+        (cd_status = 'ABERTO' AND ds_resposta IS NULL AND dt_resposta IS NULL)
+        OR (cd_status = 'RESPONDIDO' AND ds_resposta IS NOT NULL AND dt_resposta IS NOT NULL))
+);
+GO
+
+CREATE INDEX IX_Saq_Status ON Saq (cd_status, dt_abertura);
+GO
+
+
+SELECT id_saq, cd_tipo_saq, nm_email, dt_abertura FROM Saq;
+GO
+
 CREATE INDEX IX_Movimentacao_Ocorrencia ON Movimentacao_ocorrencia (id_ocorrencia, dt_movimentacao);
 CREATE INDEX IX_Movimentacao_Usuario ON Movimentacao_ocorrencia (id_usuario);
 GO
